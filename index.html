@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulbula Smart City</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Clean Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="brand">Bulbula Smart City</a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#feedback">Feedback</a>
+        <button type="button" id="open-login-btn" class="btn btn-primary btn-sm">
+          Sign In
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Welcome Hero with City Building Background -->
+    <section id="home" class="hero">
+      <div class="container hero-box">
+        <h1>Welcome to Bulbula Smart City</h1>
+        <p>Simple, fast, and digital city services for every resident.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">Explore Services</a>
+          <a href="#feedback" class="btn btn-outline">Send Feedback</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About City -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Bulbula</h2>
+        <p class="section-subtitle">
+          A growing hub connecting citizens with modern municipal administration.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>4 Kebeles</h3>
+            <p>Unified digital access across all city zones.</p>
+          </div>
+          <div class="card">
+            <h3>24/7 Portal</h3>
+            <p>Check notices and submit requests anytime.</p>
+          </div>
+          <div class="card">
+            <h3>Transparent</h3>
+            <p>Clear tracking for public services and feedback.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. City Services -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <h2 class="section-title">City Services</h2>
+            <p class="section-subtitle">Select or search a service.</p>
+          </div>
+          <input
+            type="search"
+            id="service-search"
+            class="search-input"
+            placeholder="Search services..."
+            aria-label="Search services"
+          />
+        </div>
+
+        <div id="services-list" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 4. Feedback Form -->
+    <section id="feedback" class="section">
+      <div class="container narrow">
+        <h2 class="section-title">Citizen Feedback</h2>
+        <p class="section-subtitle">Share your thoughts or report a local issue.</p>
+
+        <form id="feedback-form" class="card form-box" novalidate>
+          <div class="form-group">
+            <label for="fb-name">Full Name</label>
+            <input type="text" id="fb-name" placeholder="Your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fb-topic">Topic</label>
+            <select id="fb-topic" required>
+              <option value="">Choose topic</option>
+              <option value="General Feedback">General Feedback</option>
+              <option value="Vital Records">Vital Records</option>
+              <option value="Tax & Payments">Tax &amp; Payments</option>
+              <option value="Water & Roads">Water &amp; Roads</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fb-message">Message</label>
+            <textarea id="fb-message" rows="3" placeholder="Write briefly..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">Submit Feedback</button>
+          <div id="fb-status" class="status-msg" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main><!-- 5. Clean Login / Sign In Modal -->
+  <div id="login-modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Citizen Sign In</h3>
+        <button type="button" id="close-login-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email or Phone</label>
+          <input type="text" id="login-email" placeholder="resident@bulbula.gov.et" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">Sign In</button>
+        <div id="login-status" class="status-msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Bulbula Smart City • </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
