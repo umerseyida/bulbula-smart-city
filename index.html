@@ -7,17 +7,23 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Clean Top Navigation -->
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#home" class="brand">Bulbula Smart City</a>
+      <a href="#home" class="brand" data-i18n="brand">Bulbula Smart City</a>
 
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#feedback">Feedback</a>
-        <button type="button" id="open-login-btn" class="btn btn-primary btn-sm">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#feedback" data-i18n="navFeedback">Feedback</a>
+
+        <select id="language-select" class="lang-select" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="om">Afaan Oromoo</option>
+          <option value="am">አማርኛ</option>
+        </select>
+
+        <button type="button" id="open-login-btn" class="btn btn-primary btn-sm" data-i18n="signIn">
           Sign In
         </button>
       </nav>
@@ -25,50 +31,47 @@
   </header>
 
   <main>
-    <!-- 1. Welcome Hero with City Building Background -->
     <section id="home" class="hero">
       <div class="container hero-box">
-        <h1>Welcome to Bulbula Smart City</h1>
-        <p>Simple, fast, and digital city services for every resident.</p>
+        <h1 data-i18n="heroTitle">Welcome to Bulbula Smart City</h1>
+        <p data-i18n="heroSubtitle">Simple, fast, and digital city services for every resident.</p>
         <div class="hero-actions">
-          <a href="#services" class="btn btn-primary">Explore Services</a>
-          <a href="#feedback" class="btn btn-outline">Send Feedback</a>
+          <a href="#services" class="btn btn-primary" data-i18n="exploreBtn">Explore Services</a>
+          <a href="#feedback" class="btn btn-outline" data-i18n="feedbackBtn">Send Feedback</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. About City -->
     <section id="about" class="section">
       <div class="container">
-        <h2 class="section-title">About Bulbula</h2>
-        <p class="section-subtitle">
+        <h2 class="section-title" data-i18n="aboutTitle">About Bulbula</h2>
+        <p class="section-subtitle" data-i18n="aboutSubtitle">
           A growing hub connecting citizens with modern municipal administration.
         </p>
 
         <div class="grid-3">
           <div class="card">
-            <h3>4 Kebeles</h3>
-            <p>Unified digital access across all city zones.</p>
+            <h3 data-i18n="card1Title">4 Kebeles</h3>
+            <p data-i18n="card1Text">Unified digital access across all city zones.</p>
           </div>
           <div class="card">
-            <h3>24/7 Portal</h3>
-            <p>Check notices and submit requests anytime.</p>
+            <h3 data-i18n="card2Title">24/7 Portal</h3>
+            <p data-i18n="card2Text">Check notices and submit requests anytime.</p>
           </div>
           <div class="card">
-            <h3>Transparent</h3>
-            <p>Clear tracking for public services and feedback.</p>
+            <h3 data-i18n="card3Title">Transparent</h3>
+            <p data-i18n="card3Text">Clear tracking for public services and feedback.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. City Services -->
     <section id="services" class="section section-alt">
       <div class="container">
         <div class="section-top">
           <div>
-            <h2 class="section-title">City Services</h2>
-            <p class="section-subtitle">Select or search a service.</p>
+            <h2 class="section-title" data-i18n="servicesTitle">City Services</h2>
+            <p class="section-subtitle" data-i18n="servicesSubtitle">Select or search a service.</p>
           </div>
           <input
             type="search"
@@ -83,22 +86,21 @@
       </div>
     </section>
 
-    <!-- 4. Feedback Form -->
     <section id="feedback" class="section">
       <div class="container narrow">
-        <h2 class="section-title">Citizen Feedback</h2>
-        <p class="section-subtitle">Share your thoughts or report a local issue.</p>
+        <h2 class="section-title" data-i18n="fbTitle">Citizen Feedback</h2>
+        <p class="section-subtitle" data-i18n="fbSubtitle">Share your thoughts or report a local issue.</p>
 
         <form id="feedback-form" class="card form-box" novalidate>
           <div class="form-group">
-            <label for="fb-name">Full Name</label>
+            <label for="fb-name" data-i18n="labelName">Full Name</label>
             <input type="text" id="fb-name" placeholder="Your name" required />
           </div>
 
           <div class="form-group">
-            <label for="fb-topic">Topic</label>
+            <label for="fb-topic" data-i18n="labelTopic">Topic</label>
             <select id="fb-topic" required>
-              <option value="">Choose topic</option>
+              <option value="" data-i18n="chooseTopic">Choose topic</option>
               <option value="General Feedback">General Feedback</option>
               <option value="Vital Records">Vital Records</option>
               <option value="Tax & Payments">Tax &amp; Payments</option>
@@ -107,35 +109,36 @@
           </div>
 
           <div class="form-group">
-            <label for="fb-message">Message</label>
+            <label for="fb-message" data-i18n="labelMsg">Message</label>
             <textarea id="fb-message" rows="3" placeholder="Write briefly..." required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary full-width">Submit Feedback</button>
+          <button type="submit" class="btn btn-primary full-width" data-i18n="submitBtn">Submit Feedback</button>
           <div id="fb-status" class="status-msg" role="status"></div>
         </form>
       </div>
     </section>
-  </main><!-- 5. Clean Login / Sign In Modal -->
+  </main>
+
   <div id="login-modal" class="modal" hidden>
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Citizen Sign In</h3>
+        <h3 data-i18n="modalTitle">Citizen Sign In</h3>
         <button type="button" id="close-login-btn" class="close-btn" aria-label="Close">&times;</button>
       </div>
 
       <form id="login-form" novalidate>
         <div class="form-group">
-          <label for="login-email">Email or Phone</label>
+          <label for="login-email" data-i18n="labelEmail">Email or Phone</label>
           <input type="text" id="login-email" placeholder="resident@bulbula.gov.et" required />
         </div>
 
         <div class="form-group">
-          <label for="login-password">Password</label>
+          <label for="login-password" data-i18n="labelPass">Password</label>
           <input type="password" id="login-password" placeholder="••••••••" required />
         </div>
 
-        <button type="submit" class="btn btn-primary full-width">Sign In</button>
+        <button type="submit" class="btn btn-primary full-width" data-i18n="signIn">Sign In</button>
         <div id="login-status" class="status-msg" role="status"></div>
       </form>
     </div>
@@ -143,7 +146,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 Bulbula Smart City • </p>
+      <p>&copy; 2026 Bulbula Smart City • IP II Project</p>
     </div>
   </footer>
 
